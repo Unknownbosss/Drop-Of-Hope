@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <title>Drop of Hope</title>
+  </head>
+  <body>
+    <div id="landing" aria-hidden="false">
+      <div class="landing-card" role="dialog" aria-label="Landing panel">
+        <h1>🌧️ Drop of Hope</h1>
+        <p>
+          Restore life to a fragile world. Tap the marker to drop water at the
+          right time. Balance is key. Every correct drop brings hope.
+        </p>
+        <div
+          style="
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+          "
+        >
+          <button id="beginJourney" class="btn-big">Begin Journey</button>
+          <button id="skipIntro" class="btn ghost">Skip</button>
+        </div>
+        <div style="margin-top: 12px; font-size: 13px; color: #2f5e44">
+          Tip: Space or tap to drop. Harmony full unlocks thriving mode.
+        </div>
+      </div>
+    </div>
+
+    <div class="container" aria-hidden="false">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo">💧</div>
+          <div>
+            <div class="title">Drop of Hope</div>
+            <div class="subtitle">Balance · Restore · Sustain</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; align-items: center">
+          <button id="muteBtn" class="btn ghost">🔊 Mute</button>
+        </div>
+      </div>
+
+      <div class="hud" role="region" aria-label="Game heads up display">
+        <div class="hud-left">
+          <div class="hud-item">
+            <div class="label">Score</div>
+            <div id="score" class="value">0</div>
+          </div>
+          <div class="hud-item">
+            <div class="label">Level</div>
+            <div id="level" class="value">1</div>
+          </div>
+          <div class="hud-item">
+            <div class="label">High Score</div>
+            <div id="highScore" class="value">0</div>
+          </div>
+        </div>
+
+        <div class="meter">
+          <div class="label">Harmony</div>
+          <div class="bar" aria-hidden="true">
+            <div id="harmonyFill" class="fill" style="width: 50%"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="startBtn" class="btn">Start</button>
+          <button id="restartBtn" class="btn ghost" style="display: none">
+            Restart
+          </button>
+        </div>
+      </div>
+
+      <div class="stage" aria-hidden="false">
+        <div class="canvas-wrap">
+          <canvas
+            id="game"
+            width="1100"
+            height="460"
+            role="img"
+            aria-label="Game canvas"
+          ></canvas>
+          <div class="marker" id="marker"></div>
+          <div class="sun" id="sun"></div>
+          <div id="thrivingBadge" class="thriving" aria-hidden="true">
+            🌿 Thriving!
+          </div>
+          <div id="milestoneBadge" class="badge" aria-hidden="true">
+            Title Unlocked
+          </div>
+        </div>
+
+        <div class="info">
+          <div class="instructions">
+            Tap, click, or press Space to drop water when the marker aligns with
+            dry patches. Heal = +10, Overwater = -15, Miss = -7. Missed dry
+            patches reduce Harmony. Harmony full = thriving.
+          </div>
+          <div class="right-info"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- End overlay when harmony reaches zero -->
+    <div
+      id="overlay"
+      class="overlay"
+      style="
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(5, 10, 8, 0.45);
+        z-index: 60;
+      "
+    >
+      <div
+        class="panel"
+        style="
+          background: white;
+          padding: 22px;
+          border-radius: 12px;
+          box-shadow: 0 30px 80px rgba(10, 20, 10, 0.35);
+          max-width: 420px;
+          text-align: center;
+        "
+      >
+        <h2 id="endTitle">The Land Withered</h2>
+        <p id="endText">
+          Harmony reached 0. The environment could not recover.
+        </p>
+        <div
+          style="
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 12px;
+          "
+        >
+          <button id="overlayRestart" class="btn">Play Again</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
